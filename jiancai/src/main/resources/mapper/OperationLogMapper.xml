@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sc.jiancai.mapper.OperationLogMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.sc.jiancai.entity.OperationLog">
+        <id column="log_id" property="logId" />
+        <result column="user_id" property="userId" />
+        <result column="operation" property="operation" />
+        <result column="operation_time" property="operationTime" />
+        <result column="ip_address" property="ipAddress" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        log_id, user_id, operation, operation_time, ip_address
+    </sql>
+
+</mapper>

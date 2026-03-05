@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sc.jiancai.mapper.MaterialMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.sc.jiancai.entity.Material">
+        <id column="material_id" property="materialId" />
+        <result column="material_name" property="materialName" />
+        <result column="category_id" property="categoryId" />
+        <result column="warehouse_id" property="warehouseId" />
+        <result column="unit" property="unit" />
+        <result column="price" property="price" />
+        <result column="stock_quantity" property="stockQuantity" />
+        <result column="status" property="status" />
+        <result column="remark" property="remark" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        material_id, material_name, category_id, warehouse_id, unit, price, stock_quantity, status, remark, create_time
+    </sql>
+
+</mapper>
