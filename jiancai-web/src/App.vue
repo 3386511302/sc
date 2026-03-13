@@ -1,17 +1,15 @@
 <template>
-  <div id="app">
-    <TheIndex></TheIndex>
+  <div>
+    <router-view></router-view>
   </div>
 </template>
 
 <script>
 
-import TheIndex from "@/components/TheIndex.vue";
 
 export default {
   name: 'App',
   components: {
-    TheIndex
   }
 }
 </script>

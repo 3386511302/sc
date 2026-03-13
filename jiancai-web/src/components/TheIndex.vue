@@ -8,7 +8,7 @@
     <el-container style="height: 100%">
 
       <!-- header -->
-      <el-header style="text-align: right; font-size: 12px; height: 60px">
+      <el-header style="text-align: right; font-size: 12px; height: 60px; margin-bottom: 5px">
         <TheHeader
             :is-collapse="isCollapse"
             @toggle-collapse="isCollapse = !isCollapse"
@@ -17,7 +17,9 @@
 
       <!-- main -->
       <el-main style="height: calc(100% - 80px)">
-        <TheMain />
+        <router-view v-slot="{ Component }">
+          <component :is="Component || TheMain" />
+        </router-view>
       </el-main>
 
     </el-container>
@@ -53,7 +55,7 @@ export default {
   padding: 0;
 }
 
-.aside {
+.el-aside {
   background-color: #ffffff;
   display: flex;
   flex-direction: column;

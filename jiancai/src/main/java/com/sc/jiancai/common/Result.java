@@ -17,11 +17,12 @@ public class Result {
     public static Result success(Long total, Object data) {
         return new Result(200, "success", total, data);
     }
-
     public static Result success() {
         return new Result(200, "success", null, null);
     }
-
+    public static Result success(Object data) {
+        return new Result(200, "success", null, data);
+    }
     public static Result error(String msg) {
         return new Result(500, msg, null, null);
     }

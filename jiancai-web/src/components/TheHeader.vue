@@ -18,14 +18,14 @@
 
     <!-- 用户区 -->
     <div class="user-box">
-      <span class="username">王小虎</span>
-      <el-dropdown trigger="click" placement="bottom-end">
+      <span class="username">{{ user.name }}</span>
+      <el-dropdown trigger="click" placement="bottom-end" @command="handleCommand">
         <span class="dropdown-trigger">
           <i class="el-icon-setting"></i>
         </span>
         <el-dropdown-menu slot="dropdown">
-          <el-dropdown-item>个人中心</el-dropdown-item>
-          <el-dropdown-item divided>退出登录</el-dropdown-item>
+          <el-dropdown-item command="home">个人中心</el-dropdown-item>
+          <el-dropdown-item command="logout" divided>退出登录</el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
     </div>
@@ -34,8 +34,49 @@
 
 <script>
 export default {
-  props: ["isCollapse"]
-};
+  name: "TheHeader",
+  props: ["isCollapse"],
+  data() {
+    return {
+      // 用户信息
+      user: JSON.parse(sessionStorage.getItem('user')) || {}
+    }
+  },
+  created() {
+    // 用户未登录，自动跳转登录页
+    if (!this.user || !this.user.name) {
+      this.$router.push("/login")
+    }
+  },
+  methods: {
+    // 下拉菜单事件统一处理
+    handleCommand(command) {
+      if (command === 'home') {
+        if (this.$route.path !== '/index/home') {
+          this.$router.push('/index/home');
+        }
+      } else if (command === 'logout') {
+        this.$confirm('确定要退出登录吗？', '退出提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(() => {
+          sessionStorage.removeItem("user")
+          this.$router.push("/login")
+          this.$message({
+            type: 'success',
+            message: '已成功退出登录'
+          })
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消退出'
+          })
+        })
+      }
+    }
+  }
+}
 </script>
 
 <style>
@@ -57,12 +98,12 @@ export default {
 }
 
 .collapse-box:hover {
-  background-color: #ffffff;
-  color: #ffffff;
+  background-color: #ecf5ff;
+  color: #409EFF;
 }
 
 .fold-icon {
-  font-size: 26px;   /* 原来 20 → 改成 26 */
+  font-size: 26px;
 }
 
 .collapse-text {
@@ -71,7 +112,6 @@ export default {
   font-weight: 500;
 }
 
-/* ===== 标题 ===== */
 .header-title {
   position: absolute;
   left: 50%;
@@ -81,7 +121,6 @@ export default {
   color: #333;
 }
 
-/* ===== 用户区 ===== */
 .user-box {
   margin-left: auto;
   display: flex;
@@ -89,7 +128,6 @@ export default {
 }
 
 .username {
-  margin-right: 12px;
   font-size: 14px;
 }
 

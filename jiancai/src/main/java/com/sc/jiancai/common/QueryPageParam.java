@@ -10,6 +10,6 @@ public class QueryPageParam {
     private Integer pageNo;
     private Integer pageSize;
 
-    private HashMap param;
+    private HashMap param=new HashMap();
 
 }
